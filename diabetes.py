@@ -20,3 +20,8 @@ import pandas as pd
 # The second mistake is worse, because it works against the clinic's goal
 # of finding patients early. So recall for diabetes = 1 matters more than
 # accuracy.
+
+
+DATA = Path(__file__).parent
+diabetes_raw = pd.read_csv(DATA / "diabetes.csv")
+diabetes = diabetes_raw.copy()
