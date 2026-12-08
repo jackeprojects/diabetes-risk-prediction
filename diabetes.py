@@ -51,3 +51,30 @@ print(diabetes["skin_thickness"].nlargest())
 #   They go down gradually, so there is no clear gap. 24 is almost
 #   impossible, so I remove it. 30 to 40 are very low but possible, so I
 #   keep them.
+
+# Remove the rows with zeros in glucose, bmi and blood_pressure. They are
+# not many, and losing a few rows is better than guessing a real
+# measurement. Also remove the 2 rows with almost impossible values,
+# skin_thickness 99 and blood_pressure 24, which are probably recording
+# errors.
+rows_to_keep = (
+    (diabetes["glucose"] != 0) &
+    (diabetes["blood_pressure"] > 24) &
+    (diabetes["skin_thickness"] < 99) &
+    (diabetes["bmi"] != 0)
+)
+diabetes = diabetes[rows_to_keep]
+print(diabetes.shape)  # 722 rows, 9 columns (removed 46)
+
+# Replace the zeros in skin_thickness and insulin with the median of the
+# real (non-zero) values. These columns have many zeros (227 and 374),
+# so removing the rows would throw away too much data. The median is
+# better than the mean because a few large values pull the mean up.
+for col in ["skin_thickness", "insulin"]:
+    col_median = diabetes[col].loc[diabetes[col] != 0].median()
+    diabetes[col] = diabetes[col].replace(0, col_median)
+    print(col, col_median)
+
+# Check: the minimum of the 5 columns should now be above 0.
+print(diabetes.describe())
+print(diabetes.shape)  # 722 rows, 9 columns
