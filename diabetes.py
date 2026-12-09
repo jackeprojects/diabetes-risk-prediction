@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 # 1. Understand the task
@@ -78,3 +79,19 @@ for col in ["skin_thickness", "insulin"]:
 # Check: the minimum of the 5 columns should now be above 0.
 print(diabetes.describe())
 print(diabetes.shape)  # 722 rows, 9 columns
+
+
+# 3. Explore with charts
+# Chart 1: how many women have diabetes and how many don't
+outcome_count = diabetes["outcome"].value_counts().sort_index()
+print(outcome_count)
+
+plt.bar(["no diabetes (0)", "diabetes (1)"], outcome_count)
+plt.xlabel("outcome")
+plt.ylabel("number of women")
+plt.title("Women with and without diabetes")
+plt.savefig(DATA / "outcome_count.png")
+plt.close()
+
+# Takeaway: 248 of the women have diabetes (34%) and 474 do not, so
+# there are about twice as many women without diabetes as with.
