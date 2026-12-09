@@ -95,3 +95,27 @@ plt.close()
 
 # Takeaway: 248 of the women have diabetes (34%) and 474 do not, so
 # there are about twice as many women without diabetes as with.
+
+# Chart 2: Share of women with diabetes in each age group.
+age_groups = pd.cut(diabetes["age"],
+                    bins=[20, 29, 39, 49, 81],
+                    labels=["21-29", "30-39", "40-49", "50-81"])
+print(age_groups.isna().sum())  # 0, so every woman is in a group
+print(age_groups.value_counts().sort_index())
+
+share_by_age = diabetes.groupby(age_groups)["outcome"].mean()
+print(share_by_age)
+
+plt.plot(share_by_age.index, share_by_age * 100, marker="o")
+plt.xlabel("age group")
+plt.ylabel("share with diabetes (%)")
+plt.title("Diabetes by age group")
+plt.ylim(0, 100)
+plt.savefig(DATA / "diabetes_by_age.png")
+plt.close()
+
+# Takeaway: the share with diabetes is lowest in the 21-29 group (21%)
+# and much higher in the 30-39 group (45%) and the 40-49 group (54%). It
+# is 48% in the 50-81 group, a small drop, but that group has only 85
+# women, so it is not clear that the share really falls. This shows an
+# association between age and diabetes in these women, not a cause.
