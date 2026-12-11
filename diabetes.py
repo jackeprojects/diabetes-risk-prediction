@@ -82,7 +82,7 @@ print(diabetes.shape)  # 722 rows, 9 columns
 
 
 # 3. Explore with charts
-# Chart 1: how many women have diabetes and how many don't
+# Chart 2: how many women have diabetes and how many don't
 outcome_count = diabetes["outcome"].value_counts().sort_index()
 print(outcome_count)
 
@@ -96,7 +96,7 @@ plt.close()
 # Takeaway: 248 of the women have diabetes (34%) and 474 do not, so
 # there are about twice as many women without diabetes as with.
 
-# Chart 2: Share of women with diabetes in each age group.
+# Chart 3: Share of women with diabetes in each age group.
 age_groups = pd.cut(diabetes["age"],
                     bins=[20, 29, 39, 49, 81],
                     labels=["21-29", "30-39", "40-49", "50-81"])
