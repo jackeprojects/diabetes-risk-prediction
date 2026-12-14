@@ -82,6 +82,26 @@ print(diabetes.shape)  # 722 rows, 9 columns
 
 
 # 3. Explore with charts
+# Chart 1: how strongly each feature is correlated with diabetes
+correlation = diabetes.corr()["outcome"].drop("outcome").sort_values()
+print(correlation)
+
+plt.barh(correlation.index, correlation)
+plt.xlabel("correlation with outcome")
+plt.ylabel("feature")
+plt.title("Correlation of each feature with diabetes")
+plt.tight_layout()
+plt.savefig(DATA / "feature_ranking.png")
+plt.close()
+
+# Takeaway: glucose has the strongest correlation with diabetes (0.49),
+# followed by BMI (0.30) and age (0.24). Blood pressure (0.17) and
+# family history (0.19) have the weakest. All correlations are positive,
+# so a higher value goes together with diabetes being more common.
+# A correlation shows how closely a feature follows the outcome in a
+# straight line, not that it causes it. Insulin and skin_thickness have
+# many filled-in values, so their numbers are less reliable.
+
 # Chart 2: how many women have diabetes and how many don't
 outcome_count = diabetes["outcome"].value_counts().sort_index()
 print(outcome_count)
