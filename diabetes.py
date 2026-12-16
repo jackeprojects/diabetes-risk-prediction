@@ -1,6 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
 
 
 # 1. Understand the task
@@ -139,3 +140,27 @@ plt.close()
 # is 48% in the 50-81 group, a small drop, but that group has only 85
 # women, so it is not clear that the share really falls. This shows an
 # association between age and diabetes in these women, not a cause.
+
+
+# 4. Prepare the data for a model
+X = diabetes.drop(columns="outcome")
+y = diabetes["outcome"]
+
+# All the columns are numbers so no one-hot encoding is needed.
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+print(X_train.shape, X_test.shape)
+
+# X_train has (577, 8)
+# X_test has (145, 8)
+
+# None of the features are calculated from the outcome, and a clinic can
+# measure or ask about all of them at a visit, so all stay in X.
+# glucose needs a note: diabetes is diagnosed from a glucose test,
+# so it will inflate the test results
