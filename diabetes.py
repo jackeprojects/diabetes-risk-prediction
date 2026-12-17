@@ -187,6 +187,7 @@ print(recall_score(y_test, base_predict))
 
 
 # 6. Compare more models
+# Decision tree model
 for depth in [3, 10]:
     dectree_model = DecisionTreeClassifier(max_depth=depth, random_state=42)
     dectree_model.fit(X_train, y_train)
