@@ -176,14 +176,17 @@ print(X_train.shape, X_test.shape)
 baseline = make_pipeline(StandardScaler(), LogisticRegression())
 baseline.fit(X_train, y_train)
 
+print(baseline.score(X_train, y_train))
+
 print(baseline.score(X_test, y_test))
 
 base_predict = baseline.predict(X_test)
 
 print(recall_score(y_test, base_predict))
 
-# Baselines accuracy is 0.75
-# Baselines recall is 0.6
+# Baseline train accuracy is 0.78
+# Baseline test accuracy is 0.75
+# Baseline test recall is 0.6
 
 
 # 6. Compare more models
