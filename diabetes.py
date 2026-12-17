@@ -186,7 +186,7 @@ print(recall_score(y_test, base_predict))
 
 # Baseline train accuracy is 0.78
 # Baseline test accuracy is 0.75
-# Baseline test recall is 0.6
+# Baseline test recall is 0.60
 
 
 # 6. Compare more models
@@ -205,7 +205,7 @@ for depth in [3, 10]:
 
 # DecisionTree train accuracy when max_depth is 3 is 0.77
 # DecisionTree test accuracy when max_depth is 3 is 0.72
-# DecisionTree test recall when max_depth is 3 is 0.3
+# DecisionTree test recall when max_depth is 3 is 0.30
 
 # DecisionTree train accuracy when max_depth is 10 is 0.93
 # DecisionTree test accuracy when max_depth is 10 is 0.66
@@ -228,12 +228,12 @@ for k in [5, 15]:
     print(recall_score(y_test, knn_predict))
 
 # KNeighbors train accuracy when n_neighbors is 5 is 0.83
-# KNeighbors test accuracy when n_neighbors is 5 is 0.7
+# KNeighbors test accuracy when n_neighbors is 5 is 0.70
 # KNeighbors test recall when n_neighbors is 5 is 0.46
 
 # KNeighbors train accuracy when n_neighbors is 15 is 0.8
 # KNeighbors test accuracy when n_neighbors is 15 is 0.74
-# KNeighbors test recall when n_neighbors is 15 is 0.5
+# KNeighbors test recall when n_neighbors is 15 is 0.50
 
 # A larger k overfits less, the gap
 # is 0.06 when k is 15 and 0.13 when k is 5
