@@ -7,6 +7,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import recall_score
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
 
 
 # 1. Understand the task
@@ -152,7 +153,7 @@ X = diabetes.drop(columns="outcome")
 y = diabetes["outcome"]
 
 # All the columns are numbers so no one-hot encoding is needed.
-X_train, X_test, y_train, y_test = train_test_split(
+X_train, X_test,y_train, y_test = train_test_split(
     X,
     y,
     test_size=0.2,
@@ -208,3 +209,27 @@ for depth in [3, 10]:
 
 # The model with deeper depth (10), overfits 0.93 on the training
 # data but only 0.66 on the test data
+
+# k-NN model
+for k in [5, 15]:
+    knn_model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k))
+    knn_model.fit(X_train, y_train)
+
+    print(knn_model.score(X_train, y_train))
+
+    print(knn_model.score(X_test, y_test))
+
+    knn_predict = knn_model.predict(X_test)
+
+    print(recall_score(y_test, knn_predict))
+
+# KNeighbors train accuracy when n_neighbors is 5 is 0.83
+# KNeighbors test accuracy when n_neighbors is 5 is 0.7
+# KNeighbors test recall when n_neighbors is 5 is 0.46
+
+# KNeighbors train accuracy when n_neighbors is 15 is 0.8
+# KNeighbors test accuracy when n_neighbors is 15 is 0.74
+# KNeighbors test recall when n_neighbors is 15 is 0.5
+
+# A larger k overfits less, the gap
+# is 0.06 when k is 15 and 0.13 when k is 5
