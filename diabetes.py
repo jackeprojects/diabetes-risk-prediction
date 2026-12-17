@@ -6,6 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import recall_score
+from sklearn.tree import DecisionTreeClassifier
 
 
 # 1. Understand the task
@@ -182,3 +183,28 @@ print(recall_score(y_test, base_predict))
 
 # Baselines accuracy is 0.75
 # Baselines recall is 0.6
+
+
+# 6. Compare more models
+for depth in [3, 10]:
+    dectree_model = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    dectree_model.fit(X_train, y_train)
+
+    print(dectree_model.score(X_train, y_train))
+
+    print(dectree_model.score(X_test, y_test))
+
+    dectree_predict = dectree_model.predict(X_test)
+
+    print(recall_score(y_test, dectree_predict))
+
+# DecisionTree train accuracy when max_depth is 3 is 0.77
+# DecisionTree test accuracy when max_depth is 3 is 0.72
+# DecisionTree test recall when max_depth is 3 is 0.3
+
+# DecisionTree train accuracy when max_depth is 10 is 0.93
+# DecisionTree test accuracy when max_depth is 10 is 0.66
+# DecisionTree test recall when max_depth is 10 is 0.42
+
+# The model with deeper depth (10), overfits 0.93 on the training
+# data but only 0.66 on the test data
