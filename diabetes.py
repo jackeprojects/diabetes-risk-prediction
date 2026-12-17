@@ -2,6 +2,10 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import recall_score
 
 
 # 1. Understand the task
@@ -164,3 +168,17 @@ print(X_train.shape, X_test.shape)
 # measure or ask about all of them at a visit, so all stay in X.
 # glucose needs a note: diabetes is diagnosed from a glucose test,
 # so it will inflate the test results
+
+
+# 5. Train a baseline
+baseline = make_pipeline(StandardScaler(), LogisticRegression())
+baseline.fit(X_train, y_train)
+
+print(baseline.score(X_test, y_test))
+
+base_predict = baseline.predict(X_test)
+
+print(recall_score(y_test, base_predict))
+
+# Baselines accuracy is 0.75
+# Baselines recall is 0.6
