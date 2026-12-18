@@ -231,9 +231,25 @@ for k in [5, 15]:
 # KNeighbors test accuracy when n_neighbors is 5 is 0.70
 # KNeighbors test recall when n_neighbors is 5 is 0.46
 
-# KNeighbors train accuracy when n_neighbors is 15 is 0.8
+# KNeighbors train accuracy when n_neighbors is 15 is 0.80
 # KNeighbors test accuracy when n_neighbors is 15 is 0.74
 # KNeighbors test recall when n_neighbors is 15 is 0.50
 
 # A larger k overfits less, the gap
 # is 0.06 when k is 15 and 0.13 when k is 5
+
+model_results = pd.DataFrame({
+    "model": ["baseline",
+              "tree depth=3",
+              "tree depth=10",
+              "k-NN k=5",
+              "k-NN k=15"],
+    "train_accuracy": [0.78, 0.77, 0.93, 0.83, 0.80],
+    "test_accuracy": [0.75, 0.72, 0.66, 0.70, 0.74],
+    "test_recall": [0.60, 0.30, 0.42, 0.46, 0.50]
+})
+model_results["gap"] = (model_results["train_accuracy"] - model_results["test_accuracy"]).round(2)
+print(model_results)
+
+# The baseline has the highest test accuracy (0.75) and recall (0.60)
+# and the smallest gap (0.03), so no other model beats it.
