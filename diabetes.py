@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import recall_score
+from sklearn.metrics import recall_score, confusion_matrix
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.neighbors import KNeighborsClassifier
 
@@ -253,3 +253,26 @@ print(model_results)
 
 # The baseline has the highest test accuracy (0.75) and recall (0.60)
 # and the smallest gap (0.03), so no other model beats it.
+
+
+# 7. Evaluate the right way
+print(confusion_matrix(y_test, base_predict))
+
+# Baseline confusion matrix (rows are the real outcomes, columns are
+# the guesses): 79 women without diabetes were correctly guessed and
+# 16 got a false alarm. 30 women with diabetes were caught, but 20
+# were missed.
+
+print((y_test == 0).mean())
+
+# A model that always says "no diabetes" is right for 0.66 of the women
+# and catches nobody (recall 0). The baseline (0.75) beats it by about
+# 0.10 in accuracy and has a recall of 0.60. The deep tree has
+# the same accuracy (0.66) as always guessing "no diabetes".
+
+# The deep tree overfits clearly (gap 0.27), and k-NN with k = 5
+# overfits a bit (gap 0.13). The other models have gaps of 0.06 or
+# less.
+
+# The baseline is the best model: it has the highest test accuracy
+# (0.75) and recall (0.60) and the smallest gap (0.03).
